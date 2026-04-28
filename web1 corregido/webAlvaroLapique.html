@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Álvaro Lapique</title>
+  <link rel="stylesheet" href="webAlvaroLapique.css">
+</head>
+
+<body>
+  <div class="encabezado">
+    <header>
+      <nav>
+        <form
+          action="" 
+          method="get" 
+          role="search" 
+          aria-label="Busca en la web"> 
+          
+          <input
+            type="search" 
+            id="idBusqueda" 
+            name="q" 
+            placeholder="Buscador..." 
+            title="Introduce el producto a buscar" 
+            required 
+            autofocus 
+          >
+          <button type="submit">Buscar</button>
+          <img src="logopagina.png" alt="logopagina">
+          <a href="#login">👤</a> |
+          <a href="#like">❤️</a> |
+          <a href="#carrito">🛒</a> |
+        </form>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <div class="viewer-container">
+      <h2>Top ventas</h2>
+      <!-- Visor 3D -->
+      <model-viewer 
+        src="pdds.glb" 
+        ar 
+        ar-modes="webxr scene-viewer quick-look" 
+        camera-controls 
+        tone-mapping="neutral" 
+        poster="poster.webp" 
+        shadow-intensity="0.73" 
+        shadow-softness="0.91">
+        
+        <div class="progress-bar hide" slot="progress-bar">
+          <div class="update-bar"></div>
+        </div>
+        
+        <button slot="ar-button" id="ar-button">
+          👁️ Ver en tu espacio
+        </button>
+      </model-viewer>
+      
+      <!-- Botones de navegación -->
+      <div class="nav-buttons">
+        <button type="button" class="prev-btn">← Anterior</button>
+        <button type="button" class="next-btn">Siguiente →</button>
+      </div>
+      
+      <!-- Botones de acción -->
+      <div class="action-buttons">
+        <button type="button" class="buy-btn">🛒 Comprar ahora</button>
+        <button type="button" class="fav-btn">❤️ Añadir a favoritos</button>
+      </div>
+      
+      <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    </div>
+    
+    <aside>
+      <h2>"Primary Dudes"</h2>
+      <p>Es un trabajo inspirado en el arte original de Spencer Gabor, trata de llevar al 3D una obra sencilla en cuanto a colores pero verdaderamente rica en cuanto a formas.</p>
+      <p>Esta escultura digital combina elementos minimalistas con una paleta de colores primarios vibrantes, creando una pieza única que se adapta a cualquier espacio virtual o físico.</p>
+      
+      <!-- NUEVO: Banner publicitario -->
+      <div class="banner">
+        <img src="FHD_Recursos_museu_MoMa.jpg" alt="Visita nuestro museo">
+        <p>Descubre nuestras exposiciones en el Museo de Arte Moderno</p>
+      </div>
+    </aside>
+    
+    <section id="obras">
+      <h1>Obras Disponibles</h1>
+      
+      <div class="obras-grid">
+        <!-- Espacio 1 -->
+        <div class="grid-item">
+          <img src="pdds.png" alt="Primary Dudes">
+          <p>se trata de una escultura disponible para la venta, compruebalo en el visor 3D</p>
+          <button type="button">Primary Dudes</button>
+        </div>
+        
+        <!-- Espacio 2 -->
+        <div class="grid-item">
+          <img src="1.png" alt="Obra 2">
+          <p>Se trata de una escultura disponible para la venta, compruebalo en el visor 3D</p>
+          <button type="button">one trick pony</button>
+        </div>
+        
+        <!-- Espacio 3 -->
+        <div class="grid-item">
+          <img src="def png.png" alt="Obra 3">
+          <p>Se trata de una escultura disponible para la venta, compruebalo en el visor 3D</p>
+          <button type="button">STRlight</button>
+        </div>
+        
+        <!-- Espacio 4 -->
+        <div class="grid-item">
+          <img src="council1.png" alt="Obra 4">
+          <p>Se trata de una escultura disponible para la venta, compruebalo en el visor 3D</p>
+          <button type="button">councill</button>
+        </div>
+        
+        <!-- Espacio 5 -->
+        <div class="grid-item">
+          <img src="render 1 def.jpg" alt="Obra 5">
+          <p>Se trata de una escultura disponible para la venta, compruebalo en el visor 3D</p>
+          <button type="button">fragile bugs</button>
+        </div>
+        
+        <!-- Espacio 6 -->
+        <div class="grid-item">
+          <img src="tbrender_Camera 2_001.jpg" alt="Obra 6">
+          <p>Se trata de una escultura disponible para la venta, compruebalo en el visor 3D</p>
+          <button type="button">robofish</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="artist">
+      <h2>Nuestros Artistas</h2>
+      
+      <div class="artist-container">
+        <!-- Caja izquierda: Información del artista -->
+        <div class="artist-info">
+          <div class="artist-profile">
+            <div class="artist-navigation">
+              <button type="button" class="prev-btn">← Anterior</button>
+              <img src="foto alvaro.jpg" alt="Álvaro Lapique" class="artist-photo">
+              <button type="button" class="next-btn">Siguiente →</button>
+            </div>
+            
+            <button type="button" class="artist-name-btn">Álvaro Lapique</button>
+            <p>Artista digital especializado en esculturas 3D y diseño minimalista.</p>
+          </div>
+          
+          <div class="artist-works">
+            <h2>Sus obras disponibles:</h2>
+            <div class="works-grid">
+              <div class="work-item">
+                <img src="pdds.png" alt="Primary Dudes">
+                <button type="button">Primary Dudes</button>
+              </div>
+              <!-- Puedes añadir más obras aquí -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Caja derecha: Formulario -->
+        <div class="artist-form">
+          <h2>Colabora con nosotros</h2>
+          <form action="#" method="post">
+            <div class="form-group">
+              <label for="idNombre">
+                Nombre:
+                <button type="button" class="help-btn" title="El nombre debe tener al menos 3 caracteres">ℹ️</button>
+              </label>
+              <input type="text" id="idNombre" name="datoNombre" 
+                     placeholder="Escribe tu nombre" required 
+                     minlength="3" maxlength="50">
+            </div>
+            
+            <div class="form-group">
+              <label for="idApellido">
+                Apellido:
+                <button type="button" class="help-btn" title="El apellido debe tener al menos 3 caracteres">ℹ️</button>
+              </label>
+              <input type="text" id="idApellido" name="datoApellido" 
+                     placeholder="Escribe tu apellido" required 
+                     minlength="3" maxlength="50">
+            </div>
+            
+            <div class="form-group">
+              <label for="idEmail">Correo electrónico:</label>
+              <input type="email" id="idEmail" name="datoEmail" 
+                     placeholder="ejemplo@correo.com" required 
+                     maxlength="254" autocomplete="email">
+            </div>
+            
+            <div class="checkbox-group">
+              <input type="checkbox" id="idAceptarTerminos" 
+                     name="datoAceptarTerminos" value="si" required>
+              <label for="idAceptarTerminos">Acepto los términos y condiciones</label>
+            </div>
+            
+            <button type="submit" class="submit-btn">Enviar solicitud</button>
+          </form>
+          
+          <p class="form-info">
+            Al aceptar los términos y condiciones permites que nos pongamos en contacto contigo para discutir oportunidades de colaboración.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="contact-info">
+        <p>
+          Información de contacto:<br>
+          Tlf: +34 620 000 001<br>
+          E-mail: maildelaweb@maildelaweb.com<br>
+          © Álvaro Lapique
+        </p>
+      </div>
+      <div class="footer-logo">
+        <img src="logopagina.png" alt="Logo de la empresa">
+      </div>
+    </div>
+  </footer>
+  <script src="webAlvaroLapique.js"></script>
+
+</body>
+</html>

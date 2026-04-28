@@ -1,0 +1,741 @@
+/*estilos base*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #3be2ff 0%, #00ff22 100%);
+    color: #333;
+    line-height: 1.6;
+}
+
+/*Contenedor principal*/
+.encabezado {
+    width: 100%;
+    padding: 15px 0;
+    position: relative;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Header centrado con ancho máximo */
+header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Barra de navegación */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Formulario de búsqueda */
+nav form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 600px;
+}
+
+/* Campo de búsqueda */
+input[type="search"] {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 30px;
+    font-size: 16px;
+    background-color: white;
+    color: #333;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Botón de búsqueda */
+button[type="submit"] {
+    background: linear-gradient(135deg, #00adb5 0%, #0097a7 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/*animacion boton*/
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #0097a7 0%, #00838f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 151, 167, 0.3);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/*Contenedor para logo e iconos*/
+nav > form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Logo responsive */
+nav img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 8px;
+    padding: 5px;
+    margin: 0 20px;
+}
+
+/* Iconos*/
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    margin: 0 10px;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* Separador entre iconos */
+nav form > a:not(:last-child)::after {
+    content: "|";
+    color: rgba(255, 255, 255, 0.3);
+    margin-left: 15px;
+    font-size: 18px;
+}
+
+/* Animación para el botón de búsqueda*/
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 173, 181, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 173, 181, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 173, 181, 0);
+    }
+}
+
+button[type="submit"]:focus {
+    animation: pulse 1.5s infinite;
+}
+
+/* Personalización del scrollbar*/
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00adb5;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0097a7;
+}
+
+/* Estilos para el contenedor principal */
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch; /* CAMBIADO: para igualar alturas */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+main h2 {
+    font-size: 42px; 
+    color: #1e3c72;
+    margin-bottom: 15px;
+}
+
+/* Contenedor para el visor 3D */
+.viewer-container {
+    flex: 1;
+    min-width: 300px;
+    background: linear-gradient(139deg, #0097a7 50%, #00838f 0%);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Model-viewer 3D*/
+model-viewer {
+    width: 100%;
+    height: 400px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0;
+}
+
+/* Botones de navegación */
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.nav-buttons button {
+    background: linear-gradient(135deg, #4a6fa5 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-buttons button:hover {
+    background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(42, 82, 152, 0.3);
+}
+
+/* Botones de acción */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.action-buttons button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 150px;
+}
+
+/* Botón de comprar */
+.action-buttons button:first-child {
+    background: linear-gradient(135deg, #00adb5 0%, #0097a7 100%);
+    color: white;
+}
+
+.action-buttons button:first-child:hover {
+    background: linear-gradient(135deg, #0097a7 0%, #00838f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 151, 167, 0.3);
+}
+
+/* Botón de favoritos */
+.action-buttons button:last-child {
+    background: white;
+    color: #ff4757;
+    border: 2px solid #ff4757;
+}
+
+.action-buttons button:last-child:hover {
+    background: #ff4757;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
+}
+
+/* Botón AR */
+button[slot="ar-button"] {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: all 0.3s ease;
+}
+
+button[slot="ar-button"]:hover {
+    background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(106, 17, 203, 0.3);
+}
+
+/* Aside - ahora se estira para igualar altura */
+aside {
+    flex: 0 0 350px;
+    background: linear-gradient(134deg, #0097a7 50%, #00838f 0%);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    /* height: fit-content; ELIMINADO */
+}
+
+aside h2 {
+    color: #1e3c72;
+    font-size: 24px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+aside p {
+    color: #dadada;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* Banner publicitario */
+.banner {
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    flex: 1; /* Para que ocupe el espacio restante si es necesario */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.banner:hover {
+    transform: scale(1.02);
+}
+
+.banner img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid #00adb5;
+}
+
+.banner p {
+    color: white;
+    font-weight: 600;
+    margin-top: 10px;
+    font-size: 18px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Sección de obras */
+#obras {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    color:#ffffff
+}
+
+#obras h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #1e3c72;
+    margin-bottom: 40px;
+}
+
+/* Grid */
+.obras-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, auto); 
+    gap: 20px;
+    width: 100%;
+    aspect-ratio: 3 / 3;
+}
+
+/* Cada celda del grid */
+.grid-item {
+    background: linear-gradient(129deg, #0097a7 50%, #00838f 0%);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    min-height: 250px; 
+    transition: transform 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagen dentro de cada celda */
+.grid-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Botón dentro de cada celda */
+.grid-item button {
+    background: linear-gradient(135deg, #4a6fa5 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 90%;
+    max-width: 180px;
+    transition: all 0.3s ease;
+}
+
+.grid-item button:hover {
+    background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+}
+
+/* Sección principal de artista */
+#artist {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    color:#ffffff
+}
+
+#artist > h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #1e3c72;
+    margin-bottom: 40px;
+}
+
+/* Contenedor principal de dos columnas */
+.artist-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Caja izquierda - Información del artista */
+.artist-info {
+    flex: 1;
+    min-width: 300px;
+    background: linear-gradient(123deg, #0097a7 50%, #00838f 0%);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Caja derecha - Formulario */
+.artist-form {
+    flex: 0 0 400px;
+    background: linear-gradient(121deg, #0097a7 50%, #00838f 0%);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+
+/* Sección de perfil del artista */
+.artist-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Navegación de artista */
+.artist-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.artist-navigation button {
+    background: linear-gradient(135deg, #4a6fa5 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.artist-navigation button:hover {
+    background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+    transform: translateY(-2px);
+}
+
+/* Foto del artista */
+.artist-photo {
+    width: 250px;
+    height: 300px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 5px solid #00adb5;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Nombre del artista */
+.artist-name-btn {
+    background: linear-gradient(135deg, #00adb5 0%, #0097a7 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.artist-name-btn:hover {
+    background: linear-gradient(135deg, #0097a7 0%, #00838f 100%);
+    transform: translateY(-2px);
+}
+
+/* Obras disponibles del artista */
+.artist-works {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.artist-works h2 {
+    color: #1e3c72;
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Grid de obras del artista */
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.work-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.work-item:hover {
+    transform: translateY(-5px);
+}
+
+.work-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.work-item button {
+    background: #4a6fa5;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s ease;
+}
+
+.work-item button:hover {
+    background: #2a5298;
+}
+
+/* Estilos para el formulario */
+.artist-form h2 {
+    color: #1e3c72;
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.artist-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Grupos de formulario */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Inputs del formulario */
+.artist-form input[type="text"],
+.artist-form input[type="email"] {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.artist-form input[type="text"]:focus,
+.artist-form input[type="email"]:focus {
+    outline: none;
+    border-color: #00adb5;
+    box-shadow: 0 0 0 3px rgba(0, 173, 181, 0.1);
+}
+
+/* Checkbox */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* Botón de enviar */
+.submit-btn {
+    background: linear-gradient(135deg, #00adb5 0%, #0097a7 100%);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #0097a7 0%, #00838f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 151, 167, 0.3);
+}
+
+/* Botones de ayuda */
+.help-btn {
+    background: none;
+    border: none;
+    color: #4a6fa5;
+    cursor: help;
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+/* Texto informativo */
+.form-info {
+    font-size: 14px;
+    color: #666;
+    margin-top: 20px;
+    line-height: 1.5;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* Footer */
+footer {
+    width: 100%;
+    padding: 40px 0;
+    background: linear-gradient(13deg, #0097a7 50%, #00838f 0%);
+    color: white;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Información a la izquierda*/
+.contact-info {
+    flex: 1;
+    text-align: left;
+}
+
+/* Imagen*/
+.footer-logo img {
+    width: 200px; 
+    height: auto; 
+    max-height: 130px;
+}
